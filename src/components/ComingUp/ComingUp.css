@@ -1,0 +1,162 @@
+.coming-up {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coming-up__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.coming-up__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.coming-up__sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Grid ───────────────────────────────────────────────── */
+.coming-up__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+/* ─── Card ───────────────────────────────────────────────── */
+.coming-up__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.coming-up__card:hover {
+  box-shadow: var(--shadow-lifted);
+  transform: translateY(-1px);
+}
+
+.coming-up__card--today {
+  border-color: var(--color-accent);
+  border-left: 3px solid var(--color-accent);
+}
+
+.coming-up__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ─── Badge ──────────────────────────────────────────────── */
+.coming-up__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.coming-up__badge--today {
+  background: var(--color-warning-light);
+  color: var(--color-warning-text);
+}
+
+/* ─── Prep button ────────────────────────────────────────── */
+.coming-up__prep-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+.coming-up__prep-btn:hover {
+  background: var(--color-border);
+}
+
+.coming-up__prep-btn--primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.coming-up__prep-btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ─── Content ────────────────────────────────────────────── */
+.coming-up__role {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.coming-up__company {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.coming-up__footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.coming-up__type-icon {
+  font-size: 12px;
+}
+
+.coming-up__type-label {
+  font-size: 11px;
+  color: var(--color-accent);
+}
+
+/* ─── Empty state ────────────────────────────────────────── */
+.coming-up__empty {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.coming-up__empty-icon {
+  font-size: 28px;
+}
+
+.coming-up__empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.coming-up__empty-sub {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  max-width: 380px;
+  line-height: 1.5;
+}

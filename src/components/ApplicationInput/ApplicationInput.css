@@ -1,0 +1,261 @@
+.app-input__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.app-input__card:focus-within {
+  box-shadow: var(--shadow-lifted);
+  border-color: var(--color-border-focus);
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.app-input__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-input__step-badge {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-light);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.app-input__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* ─── Textarea ───────────────────────────────────────────── */
+.app-input__textarea-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-hover);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.app-input__textarea-wrap:focus-within {
+  border-color: var(--color-border-focus);
+  background: var(--color-surface);
+}
+
+.app-input__textarea-wrap--filled {
+  background: var(--color-surface);
+}
+
+.app-input__textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  resize: vertical;
+}
+
+.app-input__textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.app-input__textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Auto-expand fields ─────────────────────────────────── */
+.app-input__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height var(--transition-deliberate),
+              opacity var(--transition-deliberate);
+}
+
+.app-input__fields--visible {
+  max-height: 120px;
+  opacity: 1;
+}
+
+.app-input__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-input__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.app-input__field {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.app-input__field:focus {
+  border-color: var(--color-border-focus);
+  background: var(--color-surface);
+}
+
+.app-input__field::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.app-input__field:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Processing ─────────────────────────────────────────── */
+.app-input__processing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeInUp var(--transition-deliberate) both;
+}
+
+.app-input__progress-bar {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.app-input__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #818cf8);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+  animation: progressGrow 0.4s ease;
+}
+
+.app-input__processing-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.app-input__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ─── Success ────────────────────────────────────────────── */
+.app-input__success {
+  padding: 10px 14px;
+  background: var(--color-success-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-success-text);
+}
+
+/* ─── CTA row ────────────────────────────────────────────── */
+.app-input__cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-input__templates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-input__templates-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.app-input__template-chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.app-input__template-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.app-input__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-input__hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.app-input__build-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 20px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition-fast), transform var(--transition-fast),
+              opacity var(--transition-fast);
+}
+
+.app-input__build-btn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.app-input__build-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
